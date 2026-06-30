@@ -1,0 +1,21 @@
+{
+  "name": "nextjs-fastapi-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Opinionated full-stack monorepo template: Next.js (App Router, TypeScript) frontend + FastAPI (async SQLAlchemy) backend, wired for type-safe API calls, linting, testing, and CI.",
+  "license": "MIT",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm --workspace apps/web run dev",
+    "build": "npm --workspace apps/web run build",
+    "lint": "npm --workspace apps/web run lint",
+    "typecheck": "npm --workspace apps/web run typecheck",
+    "api:dev": "uvicorn app.main:app --reload --app-dir services/api",
+    "api:test": "pytest services/api"
+  },
+  "engines": {
+    "node": ">=18.18"
+  }
+}
